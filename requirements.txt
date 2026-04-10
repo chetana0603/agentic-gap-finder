@@ -1,0 +1,11 @@
+pymupdf
+sentence-transformers
+faiss-cpu
+networkx
+pyyaml
+numpy
+scikit-learn
+tqdm
+requests
+feedparser
+streamlit

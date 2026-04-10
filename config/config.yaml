@@ -1,0 +1,69 @@
+project:
+  name: "research-gap-agent"
+
+paths:
+  raw_papers: "data/raw_papers"
+  parsed: "data/parsed"
+  chunks: "data/chunks"
+  claims: "data/claims"
+  indices: "data/indices"
+  db_dir: "data/db"
+  database: "data/db/research_gap_agent.db"
+  logs: "outputs/debug"
+  runs: "outputs/runs"
+
+arxiv:
+  base_url: "http://export.arxiv.org/api/query"
+  category: "cs.LG"
+  query_terms:
+    - "reinforcement learning"
+    - "deep reinforcement learning"
+    - "offline reinforcement learning"
+    - "multi-agent reinforcement learning"
+    - "reinforcement learning for computer vision"
+  max_results: 200
+  skip_if_exists: true
+  sort_by: "submittedDate"
+  sort_order: "descending"
+  request_delay_seconds: 3
+
+chunking:
+  strategy: "word"
+  chunk_size_words: 300
+  overlap_words: 75
+  min_chunk_words: 80
+  max_chunk_words: 450
+  remove_references: true
+  remove_short_lines: true
+  normalize_whitespace: true
+
+claim_extraction:
+  enabled: true
+  max_claims_per_chunk: 5
+  min_claim_chars: 40
+  max_claim_chars: 500
+  sentence_split_regex: '(?<=[.!?])\s+'
+  keep_claim_types:
+    - method
+    - result
+    - limitation
+    - observation
+    - future_work
+
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 16
+  normalize: true
+
+indexing:
+  save_parsed_json: true
+  save_chunks_json: true
+  save_claims_json: true
+  max_papers_per_run: 200
+  max_chunks_per_paper: 150
+
+retrieval:
+  top_k_chunks: 10
+  top_k_claims: 10
+  use_reranker: false
+  use_graph_expansion: false

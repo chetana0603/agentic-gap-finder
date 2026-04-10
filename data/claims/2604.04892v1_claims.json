@@ -1,0 +1,67 @@
+[
+  {
+    "claim_id": "2604.04892v1_chunk_7_claim_7",
+    "paper_id": "2604.04892v1",
+    "chunk_id": "2604.04892v1_chunk_7",
+    "chunk_index": 7,
+    "claim_text": "3 Problem Formulation We introduce the setting in full generality and then specialize to a specific example.",
+    "normalized_claim": "3 problem formulation we introduce the setting in full generality and then specialize to a specific example.",
+    "claim_type": "method",
+    "confidence": 0.88,
+    "sentence_index": 7,
+    "evidence_text": "3 Problem Formulation We introduce the setting in full generality and then specialize to a specific example.",
+    "extraction_method": "heuristic"
+  },
+  {
+    "claim_id": "2604.04892v1_chunk_17_claim_12",
+    "paper_id": "2604.04892v1",
+    "chunk_id": "2604.04892v1_chunk_17",
+    "chunk_index": 17,
+    "claim_text": "The reason is that the replay oracle, however rich,",
+    "normalized_claim": "the reason is that the replay oracle however rich",
+    "claim_type": "limitation",
+    "confidence": 0.8,
+    "sentence_index": 12,
+    "evidence_text": "The reason is that the replay oracle, however rich,",
+    "extraction_method": "heuristic"
+  },
+  {
+    "claim_id": "2604.04892v1_chunk_18_claim_2",
+    "paper_id": "2604.04892v1",
+    "chunk_id": "2604.04892v1_chunk_18",
+    "chunk_index": 18,
+    "claim_text": "The reason is that the replay oracle, however rich, contains no information about ˙Q—the derivative of the future data law with respect to the perturbation.",
+    "normalized_claim": "the reason is that the replay oracle however rich contains no information about ˙q—the derivative of the future data law with respect to the perturbation.",
+    "claim_type": "limitation",
+    "confidence": 0.8,
+    "sentence_index": 2,
+    "evidence_text": "The reason is that the replay oracle, however rich, contains no information about ˙Q—the derivative of the future data law with respect to the perturbation.",
+    "extraction_method": "heuristic"
+  },
+  {
+    "claim_id": "2604.04892v1_chunk_26_claim_13",
+    "paper_id": "2604.04892v1",
+    "chunk_id": "2604.04892v1_chunk_26",
+    "chunk_index": 26,
+    "claim_text": "The main results show that replay-side information cannot recover this target in general, even with",
+    "normalized_claim": "the main results show that replay-side information cannot recover this target in general even with",
+    "claim_type": "result",
+    "confidence": 0.91,
+    "sentence_index": 13,
+    "evidence_text": "The main results show that replay-side information cannot recover this target in general, even with",
+    "extraction_method": "heuristic"
+  },
+  {
+    "claim_id": "2604.04892v1_chunk_27_claim_3",
+    "paper_id": "2604.04892v1",
+    "chunk_id": "2604.04892v1_chunk_27",
+    "chunk_index": 27,
+    "claim_text": "The main results show that replay-side information cannot recover this target in general, even with full knowledge of the baseline future law and all fixed-log responses, while the action-only class marks the boundary where identification from logged data becomes possible.",
+    "normalized_claim": "the main results show that replay-side information cannot recover this target in general even with full knowledge of the baseline future law and all fixed-log responses while the action-only class marks the boundary where identification from logged data becomes possible.",
+    "claim_type": "result",
+    "confidence": 0.91,
+    "sentence_index": 3,
+    "evidence_text": "The main results show that replay-side information cannot recover this target in general, even with full knowledge of the baseline future law and all fixed-log responses, while the action-only class marks the boundary where identification from logged data becomes possible.",
+    "extraction_method": "heuristic"
+  }
+]

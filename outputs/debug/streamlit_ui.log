@@ -1,0 +1,89 @@
+2026-04-09 01:02:23,829 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 01:18:50,851 | INFO | streamlit_ui | Running query pipeline for: give top 5 papers in multi-agent Reinforcement learning
+2026-04-09 01:22:14,020 | INFO | streamlit_ui | Running query pipeline for: give top 5 papers in MARL
+2026-04-09 01:23:30,264 | INFO | streamlit_ui | Running query pipeline for: give top 5 papers in MARL
+2026-04-09 01:28:51,579 | INFO | streamlit_ui | Running query pipeline for: whaat are the gaps in Multi agent reinforcement learning
+2026-04-09 01:38:55,623 | INFO | streamlit_ui | Running query pipeline for: give top research papers in computer vision that uses reinforcement learning
+2026-04-09 01:50:13,939 | INFO | streamlit_ui | Running query pipeline for: what are common limitations in reinforcement learning for visual navigation
+2026-04-09 02:00:27,345 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 02:08:49,350 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 02:10:31,126 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 02:10:38,410 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers that uses reinforcement learning in finance and economics
+2026-04-09 02:10:54,371 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers that uses reinforcement learning in finance and economics
+2026-04-09 02:14:14,446 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers that uses reinforcement learning in computer vision
+2026-04-09 11:49:26,602 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers that uses reinforcement learning in finance and economics
+2026-04-09 11:49:35,005 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers that uses reinforcement learning in finance and economics
+2026-04-09 11:50:38,244 | INFO | streamlit_ui | Running query pipeline for: give top10 papers in multi agent reinforcement learning
+2026-04-09 11:51:44,737 | INFO | streamlit_ui | Running query pipeline for: give top10 papers in multi agent reinforcement learning
+2026-04-09 11:52:04,268 | INFO | streamlit_ui | Running query pipeline for: give research gaps in multi agent reinforcement learning
+2026-04-09 11:56:27,772 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 13:00:06,660 | INFO | streamlit_ui | Running query pipeline for: give top research papers in computer vision that uses reinforcement learning
+2026-04-09 13:00:06,665 | INFO | streamlit_ui | Query intent resolved as: paper_retrieval
+2026-04-09 13:00:06,666 | INFO | streamlit_ui | Query subdomain resolved as: computer vision
+2026-04-09 13:00:54,901 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 13:00:54,902 | INFO | streamlit_ui | Query intent resolved as: gap_discovery
+2026-04-09 13:00:54,903 | INFO | streamlit_ui | Query subdomain resolved as: computer vision
+2026-04-09 13:01:17,459 | INFO | streamlit_ui | Running query pipeline for: what are common limitations in reinforcement learning for visual navigation
+2026-04-09 13:01:17,460 | INFO | streamlit_ui | Query intent resolved as: gap_discovery
+2026-04-09 13:01:17,461 | INFO | streamlit_ui | Query subdomain resolved as: computer vision
+2026-04-09 13:01:25,854 | INFO | streamlit_ui | Running query pipeline for: what are common limitations in reinforcement learning for visual navigation
+2026-04-09 13:01:25,855 | INFO | streamlit_ui | Query intent resolved as: gap_discovery
+2026-04-09 13:01:25,855 | INFO | streamlit_ui | Query subdomain resolved as: computer vision
+2026-04-09 13:02:02,998 | INFO | streamlit_ui | Running query pipeline for: give research gaps found in Multi agent reinforcement learning
+2026-04-09 13:02:02,999 | INFO | streamlit_ui | Query intent resolved as: gap_discovery
+2026-04-09 13:02:03,000 | INFO | streamlit_ui | Query subdomain resolved as: multi-agent reinforcement learning
+2026-04-09 13:02:09,433 | INFO | streamlit_ui | Running query pipeline for: give research gaps found in Multi agent reinforcement learning
+2026-04-09 13:02:09,435 | INFO | streamlit_ui | Query intent resolved as: gap_discovery
+2026-04-09 13:02:09,437 | INFO | streamlit_ui | Query subdomain resolved as: multi-agent reinforcement learning
+2026-04-09 14:25:29,951 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 14:30:28,857 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 14:39:19,085 | INFO | streamlit_ui | Running query pipeline for: what research gaps exist in reinforcement learning for computer vision
+2026-04-09 14:52:49,635 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-09 14:53:47,725 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-09 14:54:25,874 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers in mobile and autonomous robots that uses reinforcement learning
+2026-04-10 00:28:03,374 | INFO | streamlit_ui | Running query pipeline for: give top 10 papers that uses reinforcement learning in finance and economics
+2026-04-10 00:46:07,584 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-10 00:46:07,585 | INFO | streamlit_ui | Query intent resolved as: concept_explanation
+2026-04-10 00:46:07,585 | INFO | streamlit_ui | Query subdomain resolved as: general
+2026-04-10 00:47:17,276 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-10 00:47:17,276 | INFO | streamlit_ui | Query intent resolved as: concept_explanation
+2026-04-10 00:47:17,276 | INFO | streamlit_ui | Query subdomain resolved as: general
+2026-04-10 00:47:40,418 | INFO | streamlit_ui | Running query pipeline for: what are the gaps in reinforcement learning
+2026-04-10 00:47:40,419 | INFO | streamlit_ui | Query intent resolved as: gap_discovery
+2026-04-10 00:47:40,419 | INFO | streamlit_ui | Query subdomain resolved as: general
+2026-04-10 10:00:29,143 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-10 10:00:29,144 | INFO | streamlit_ui | Intent: concept_explanation
+2026-04-10 10:00:29,144 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 10:01:10,013 | INFO | streamlit_ui | Running query pipeline for: what are the gaps in multi agent reinforcement learning
+2026-04-10 10:01:10,014 | INFO | streamlit_ui | Intent: gap_discovery
+2026-04-10 10:01:10,015 | INFO | streamlit_ui | Subdomain: multi-agent reinforcement learning
+2026-04-10 10:08:26,306 | INFO | streamlit_ui | Running query pipeline for: what are the gaps in multi agent reinforcement learning
+2026-04-10 10:08:26,307 | INFO | streamlit_ui | Intent: gap_discovery
+2026-04-10 10:08:26,307 | INFO | streamlit_ui | Subdomain: multi-agent reinforcement learning
+2026-04-10 10:08:46,424 | INFO | streamlit_ui | Running query pipeline for: what are the gaps in computer vision that uses reinforcement learning
+2026-04-10 10:08:46,425 | INFO | streamlit_ui | Intent: gap_discovery
+2026-04-10 10:08:46,425 | INFO | streamlit_ui | Subdomain: computer vision
+2026-04-10 10:08:49,071 | INFO | streamlit_ui | Running query pipeline for: what are the gaps in computer vision that uses reinforcement learning
+2026-04-10 10:08:49,071 | INFO | streamlit_ui | Intent: gap_discovery
+2026-04-10 10:08:49,072 | INFO | streamlit_ui | Subdomain: computer vision
+2026-04-10 10:12:24,201 | INFO | streamlit_ui | Running query pipeline for: what is exploration vs exploitation
+2026-04-10 10:12:24,202 | INFO | streamlit_ui | Intent: concept_explanation
+2026-04-10 10:12:24,202 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 10:14:14,232 | INFO | streamlit_ui | Running query pipeline for: what is exploration vs exploitation
+2026-04-10 10:14:14,232 | INFO | streamlit_ui | Intent: concept_explanation
+2026-04-10 10:14:14,233 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 10:14:34,997 | INFO | streamlit_ui | Running query pipeline for: best research papers in offline reinforcement learning
+2026-04-10 10:14:34,999 | INFO | streamlit_ui | Intent: paper_retrieval
+2026-04-10 10:14:34,999 | INFO | streamlit_ui | Subdomain: offline reinforcement learning
+2026-04-10 10:15:55,358 | INFO | streamlit_ui | Running query pipeline for: best research papers in offline reinforcement learning
+2026-04-10 10:15:55,359 | INFO | streamlit_ui | Intent: paper_retrieval
+2026-04-10 10:15:55,359 | INFO | streamlit_ui | Subdomain: offline reinforcement learning
+2026-04-10 10:16:03,654 | INFO | streamlit_ui | Running query pipeline for: what methods are used in DreamerV3
+2026-04-10 10:16:03,656 | INFO | streamlit_ui | Intent: cross_paper_synthesis
+2026-04-10 10:16:03,656 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 10:16:07,268 | INFO | streamlit_ui | Running query pipeline for: what methods are used in DreamerV3
+2026-04-10 10:16:07,268 | INFO | streamlit_ui | Intent: cross_paper_synthesis
+2026-04-10 10:16:07,268 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 10:19:02,767 | INFO | streamlit_ui | Running query pipeline for: which papers support sample efficiency in reinforcement learning
+2026-04-10 10:19:02,769 | INFO | streamlit_ui | Intent: relation_reasoning
+2026-04-10 10:19:02,769 | INFO | streamlit_ui | Subdomain: general

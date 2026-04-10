@@ -1,0 +1,41 @@
+[
+  {
+    "claim_id": "2604.03768v1_chunk_6_claim_5",
+    "paper_id": "2604.03768v1",
+    "chunk_id": "2604.03768v1_chunk_6",
+    "chunk_index": 6,
+    "claim_text": "Protected classes are excluded from the observation entirely (i.e., the agent has no channel for water or wetlands), however, the protected water fraction is retained internally for computing the buffer zone penalty.",
+    "normalized_claim": "protected classes are excluded from the observation entirely (i.e. the agent has no channel for water or wetlands) however the protected water fraction is retained internally for computing the buffer zone penalty.",
+    "claim_type": "limitation",
+    "confidence": 0.8,
+    "sentence_index": 5,
+    "evidence_text": "Protected classes are excluded from the observation entirely (i.e., the agent has no channel for water or wetlands), however, the protected water fraction is retained internally for computing the buffer zone penalty.",
+    "extraction_method": "heuristic"
+  },
+  {
+    "claim_id": "2604.03768v1_chunk_11_claim_11",
+    "paper_id": "2604.03768v1",
+    "chunk_id": "2604.03768v1_chunk_11",
+    "chunk_index": 11,
+    "claim_text": "The tree contiguity weight is set lower than crop and built contiguity because trees already have a moderate base ESV; the higher crop and built weights encourage consolidation of these classes into contiguous blocks rather than scattering them.",
+    "normalized_claim": "the tree contiguity weight is set lower than crop and built contiguity because trees already have a moderate base esv the higher crop and built weights encourage consolidation of these classes into contiguous blocks rather than scattering them.",
+    "claim_type": "result",
+    "confidence": 0.91,
+    "sentence_index": 11,
+    "evidence_text": "The tree contiguity weight is set lower than crop and built contiguity because trees already have a moderate base ESV; the higher crop and built weights encourage consolidation of these classes into contiguous blocks rather than scattering them.",
+    "extraction_method": "heuristic"
+  },
+  {
+    "claim_id": "2604.03768v1_chunk_15_claim_7",
+    "paper_id": "2604.03768v1",
+    "chunk_id": "2604.03768v1_chunk_15",
+    "chunk_index": 15,
+    "claim_text": "Limitations The current study has several limitations that should be acknowledged: • Grid resolution and scale: the 10×10 grid at 500 m resolution covers a limited area and operates at a coarse spatial scale.",
+    "normalized_claim": "limitations the current study has several limitations that should be acknowledged • grid resolution and scale the 10×10 grid at 500 m resolution covers a limited area and operates at a coarse spatial scale.",
+    "claim_type": "limitation",
+    "confidence": 0.8,
+    "sentence_index": 7,
+    "evidence_text": "Limitations The current study has several limitations that should be acknowledged: • Grid resolution and scale: the 10×10 grid at 500 m resolution covers a limited area and operates at a coarse spatial scale.",
+    "extraction_method": "heuristic"
+  }
+]
