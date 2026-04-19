@@ -25,7 +25,7 @@ class Embedder:
         os.environ["TRANSFORMERS_CACHE"] = str(self.hf_cache_dir)
 
         model_marker = self.local_model_dir / "modules.json"
-
+        
         if not model_marker.exists():
             print("Downloading embedding model into project folder...")
 
@@ -40,7 +40,12 @@ class Embedder:
         else:
             print(f"Loading existing local model from: {self.local_model_dir}")
 
+        # ✅ Correct assignment
         self.model = SentenceTransformer(str(self.local_model_dir))
+
+        # ✅ Sanity check + store dimension
+        test_vec = self.model.encode("test")
+        self.dimension = len(test_vec)
 
     def encode_texts(self, texts: list[str], batch_size: int = 16) -> np.ndarray:
         vectors = self.model.encode(

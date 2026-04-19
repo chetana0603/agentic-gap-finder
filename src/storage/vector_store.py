@@ -46,5 +46,4 @@ class FaissVectorStore:
                     "score": float(score),
                 }
             )
-
         return results

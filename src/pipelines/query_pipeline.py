@@ -26,19 +26,49 @@ from src.reasoning.gap_detector import GapDetector
 from src.reasoning.confidence_scorer import ConfidenceScorer
 from src.reasoning.hypothesis_generator import HypothesisGenerator
 from src.reasoning.synthesis_agent import SynthesisAgent
-from src.reasoning.concept_explainer import ConceptExplainer
 from src.reasoning.relation_formatter import RelationFormatter
 from src.reasoning.contradiction_filter import ContradictionFilter
 from src.reasoning.theme_normalizer import ThemeNormalizer
 
 
 class QueryPipeline:
+    """
+    Planner-first orchestration layer.
+
+    Supported paths:
+    A -> paper_retrieval
+    B -> paper_understanding
+    C -> cross_paper_synthesis
+    D -> gap_discovery
+    E -> relation_reasoning
+
+    Note:
+    Concept / semantic definition path is intentionally omitted.
+    """
+
     GAP_CHUNK_KEYWORDS = [
-        "limitation", "limitations", "future work", "future direction", "open challenge",
-        "challenge", "not addressed", "not explored", "remains unclear", "difficult",
-        "does not scale", "generalization", "transfer", "robustness", "real-world",
-        "sim-to-real", "communication overhead", "sample efficiency", "restricted evaluation",
-        "benchmark limitation", "non-stationary", "unstable"
+        "limitation",
+        "limitations",
+        "future work",
+        "future direction",
+        "open challenge",
+        "challenge",
+        "not addressed",
+        "not explored",
+        "remains unclear",
+        "difficult",
+        "does not scale",
+        "generalization",
+        "transfer",
+        "robustness",
+        "real-world",
+        "sim-to-real",
+        "communication overhead",
+        "sample efficiency",
+        "restricted evaluation",
+        "benchmark limitation",
+        "non-stationary",
+        "unstable",
     ]
 
     def __init__(self, config: dict, logger) -> None:
@@ -87,7 +117,6 @@ class QueryPipeline:
         self.confidence_scorer = ConfidenceScorer()
         self.hypothesis_generator = HypothesisGenerator()
         self.synthesis_agent = SynthesisAgent()
-        self.concept_explainer = ConceptExplainer()
         self.relation_formatter = RelationFormatter()
         self.contradiction_filter = ContradictionFilter()
         self.theme_normalizer = ThemeNormalizer()
@@ -98,9 +127,6 @@ class QueryPipeline:
         plan = self.classifier.classify(query)
         route = self.router.route(query)
         plan["subdomain"] = route["subdomain"]
-
-        self.logger.info("Intent: %s", plan["intent"])
-        self.logger.info("Subdomain: %s", route["subdomain"])
 
         retrieval_plan = self.retrieval_planner.plan(plan["intent"])
 
@@ -131,40 +157,22 @@ class QueryPipeline:
         claims_for_reasoning = filtered_claims if filtered_claims else raw_claims
         chunks_for_reasoning = filtered_chunks if filtered_chunks else raw_chunks
 
-        # -------------------------
-        # F. concept explanation
-        # -------------------------
-        if plan["intent"] == "concept_explanation":
-            explanation = self.concept_explainer.generate(query, chunks_for_reasoning)
-            return {
-                "query": query,
-                "answer_summary": explanation,
-                "plan": plan,
-                "retrieval_plan": retrieval_plan,
-                "top_papers": [],
-                "top_claims": [],
-                "top_chunks": [],
-                "grouped_evidence": [],
-                "synthesis": [],
-                "gaps": [],
-                "hypotheses": [],
-                "relation_paths": [],
-                "concept_answer": explanation,
-            }
-
-        # common retrieval result for A/B/C/D/E
-        top_papers = self._rank_papers(claims_for_reasoning, chunks_for_reasoning)
-
-        if not top_papers and plan["intent"] == "paper_retrieval":
-            top_papers = self._rank_papers(raw_claims, raw_chunks)
+        top_papers = self._rank_papers(
+            claims_for_reasoning,
+            chunks_for_reasoning,
+            query_subdomain=route["subdomain"],
+            query=query,
+        )
 
         # -------------------------
-        # A. paper retrieval
+        # A. Paper retrieval
         # -------------------------
         if plan["intent"] == "paper_retrieval":
             return {
                 "query": query,
-                "answer_summary": self._build_answer_summary(plan, top_papers, [], [], query, route["subdomain"]),
+                "answer_summary": self._build_answer_summary(
+                    plan, top_papers, [], [], query, route["subdomain"]
+                ),
                 "plan": plan,
                 "retrieval_plan": retrieval_plan,
                 "top_papers": top_papers,
@@ -175,41 +183,45 @@ class QueryPipeline:
                 "gaps": [],
                 "hypotheses": [],
                 "relation_paths": [],
-                "concept_answer": "",
             }
 
         # -------------------------
-        # B. paper understanding
+        # B. Paper understanding
         # -------------------------
         if plan["intent"] == "paper_understanding":
             return {
                 "query": query,
-                "answer_summary": self._build_answer_summary(plan, top_papers, [], [], query, route["subdomain"]),
+                "answer_summary": self._build_answer_summary(
+                    plan, top_papers, [], [], query, route["subdomain"]
+                ),
                 "plan": plan,
                 "retrieval_plan": retrieval_plan,
                 "top_papers": top_papers[:5],
                 "top_claims": [],
-                "top_chunks": chunks_for_reasoning[:10],
+                "top_chunks": chunks_for_reasoning[:8],
                 "grouped_evidence": [],
                 "synthesis": [],
                 "gaps": [],
                 "hypotheses": [],
                 "relation_paths": [],
-                "concept_answer": "",
             }
 
         # -------------------------
-        # C. cross-paper synthesis
+        # C. Cross-paper synthesis
         # -------------------------
         if plan["intent"] == "cross_paper_synthesis":
-            grouped_evidence = self.evidence_aggregator.aggregate(claims_for_reasoning)
+            normalized_claims = self.theme_normalizer.normalize(claims_for_reasoning)
+            grouped_evidence = self.evidence_aggregator.aggregate(normalized_claims)
             synthesis = self.synthesis_agent.synthesize(grouped_evidence)
+
             return {
                 "query": query,
-                "answer_summary": self._build_answer_summary(plan, top_papers, [], [], query, route["subdomain"]),
+                "answer_summary": self._build_answer_summary(
+                    plan, top_papers, [], [], query, route["subdomain"]
+                ),
                 "plan": plan,
                 "retrieval_plan": retrieval_plan,
-                "top_papers": top_papers[:8],
+                "top_papers": top_papers[:6],
                 "top_claims": [],
                 "top_chunks": [],
                 "grouped_evidence": grouped_evidence[:10],
@@ -217,17 +229,20 @@ class QueryPipeline:
                 "gaps": [],
                 "hypotheses": [],
                 "relation_paths": [],
-                "concept_answer": "",
             }
 
         # -------------------------
-        # E. relation reasoning
+        # E. Relation reasoning
         # -------------------------
         if plan["intent"] == "relation_reasoning":
-            relation_paths = self.relation_formatter.build_paths(claims_for_reasoning)
+            relation_paths = self.relation_formatter.build_paths(
+                claims_for_reasoning)
+
             return {
                 "query": query,
-                "answer_summary": self._build_answer_summary(plan, top_papers, [], relation_paths, query, route["subdomain"]),
+                "answer_summary": self._build_answer_summary(
+                    plan, top_papers, [], relation_paths, query, route["subdomain"]
+                ),
                 "plan": plan,
                 "retrieval_plan": retrieval_plan,
                 "top_papers": top_papers[:8],
@@ -238,17 +253,18 @@ class QueryPipeline:
                 "gaps": [],
                 "hypotheses": [],
                 "relation_paths": relation_paths,
-                "concept_answer": "",
             }
 
         # -------------------------
-        # D. gap discovery
+        # D. Gap discovery
         # -------------------------
         if plan["intent"] == "gap_discovery":
             chunk_gap_signals = self._extract_gap_signals_from_chunks(chunks_for_reasoning)
             mixed_gap_evidence = claims_for_reasoning + chunk_gap_signals
 
-            non_contradiction_items, contradiction_items = self.contradiction_filter.split(mixed_gap_evidence)
+            non_contradiction_items, contradiction_items = self.contradiction_filter.split(
+                mixed_gap_evidence
+            )
             normalized_items = self.theme_normalizer.normalize(non_contradiction_items)
 
             gap_evidence_groups = self.evidence_aggregator.aggregate(normalized_items)
@@ -258,7 +274,9 @@ class QueryPipeline:
 
             return {
                 "query": query,
-                "answer_summary": self._build_answer_summary(plan, top_papers, gaps, [], query, route["subdomain"]),
+                "answer_summary": self._build_answer_summary(
+                    plan, top_papers, gaps, [], query, route["subdomain"]
+                ),
                 "plan": plan,
                 "retrieval_plan": retrieval_plan,
                 "top_papers": top_papers[:8],
@@ -269,11 +287,10 @@ class QueryPipeline:
                 "gaps": gaps,
                 "hypotheses": hypotheses,
                 "relation_paths": [],
-                "concept_answer": "",
                 "contradiction_evidence_count": len(contradiction_items),
             }
 
-        # fallback
+        # Fallback
         return {
             "query": query,
             "answer_summary": "I retrieved the most relevant literature evidence for your query.",
@@ -287,18 +304,18 @@ class QueryPipeline:
             "gaps": [],
             "hypotheses": [],
             "relation_paths": [],
-            "concept_answer": "",
         }
 
     def close(self) -> None:
         self.db.close()
 
     def _extract_gap_signals_from_chunks(self, chunks: List[Dict]) -> List[Dict]:
-        signals = []
+        signals: List[Dict] = []
 
         for chunk in chunks or []:
             text = (chunk.get("text") or "").strip()
             lower = text.lower()
+
             if not text:
                 continue
 
@@ -348,30 +365,88 @@ class QueryPipeline:
             return "benchmark_limitations"
         return "unresolved_generic"
 
-    def _rank_papers(self, claims: List[Dict], chunks: List[Dict]) -> List[Dict]:
-        if claims:
-            ranked = self.paper_ranker.rank_from_claims(claims, top_k=10)
-        else:
-            ranked = self.paper_ranker.rank_from_chunks(chunks, top_k=10)
+    def _rank_papers(
+        self,
+        claims: List[Dict],
+        chunks: List[Dict],
+        query_subdomain: str | None = None,
+        query: str = "",
+    ) -> List[Dict]:
+        ranked = (
+            self.paper_ranker.rank_from_claims(claims, top_k=20)
+            if claims
+            else self.paper_ranker.rank_from_chunks(chunks, top_k=20)
+        )
 
-        enriched = []
+        enriched: List[Dict] = []
+
         for item in ranked:
             paper_id = item.get("paper_id")
             paper = self.paper_repo.get_by_id(paper_id) if paper_id else None
 
+            title = self._clean_title(
+                paper.get("title") if paper else None,
+                paper_id or "unknown-paper",
+            )
+            abstract = paper.get("abstract") if paper else None
+            domain = paper.get("domain") if paper else None
+            subdomain = paper.get("subdomain") if paper else None
+            year = paper.get("year") if paper else None
+
+            if not year or self._year_looks_inconsistent(year, paper_id):
+                inferred_year = self._infer_year_from_arxiv_id(paper_id)
+                if inferred_year:
+                    year = inferred_year
+
+            if not subdomain:
+                subdomain = self.paper_ranker.infer_subdomain(title or "", abstract or "")
+
+            if self.paper_ranker.is_bad_title(title):
+                continue
+
+            adjustment = self.paper_ranker.broad_query_adjustment(
+                query=query,
+                subdomain=subdomain,
+                title=title or "",
+                abstract=abstract or "",
+            )
+
+            score = float(item.get("score", 0.0) or 0.0) + adjustment
+            support_count = int(item.get("support_count", 1) or 1)
+
+            paper_confidence = self.paper_ranker.compute_paper_confidence(
+            score=score,
+            support_count=support_count,
+            title=title or "",
+            abstract=abstract or "",
+            subdomain=subdomain,
+            query_subdomain=query_subdomain,
+            )
+
             enriched.append({
                 **item,
                 "paper_id": paper_id,
-                "title": self._clean_title(paper.get("title") if paper else None, paper_id or "unknown-paper"),
+                "title": title,
                 "paper_url": self._build_arxiv_abs_url(paper_id) if paper_id else None,
                 "pdf_url": self._build_arxiv_pdf_url(paper_id) if paper_id else None,
-                "year": paper.get("year") if paper else None,
-                "abstract": paper.get("abstract") if paper else None,
-                "domain": paper.get("domain") if paper else None,
-                "subdomain": paper.get("subdomain") if paper else None,
+                "year": year,
+                "abstract": abstract,
+                "domain": domain or "reinforcement learning",
+                "subdomain": subdomain,
+                "score": score,
+                "paper_confidence": paper_confidence,
             })
 
-        return enriched
+        enriched.sort(
+            key=lambda x: (
+                float(x.get("score", 0.0) or 0.0),
+                float(x.get("paper_confidence", 0.0) or 0.0),
+                int(x.get("support_count", 0) or 0),
+                int(x.get("year", 0) or 0),
+            ),
+            reverse=True,
+        )
+        return enriched[:10]
 
     def _filter_claims_by_subdomain(self, claims: List[Dict], keywords: List[str]) -> List[Dict]:
         if not keywords:
@@ -408,11 +483,42 @@ class QueryPipeline:
             return fallback_id
 
         t = re.sub(r"\s+", " ", title).strip()
-        if len(t.split()) > 25:
+
+        bad_patterns = [
+            "published as a conference paper",
+            "discussion and future work",
+            "introduction",
+            "section ",
+            "algorithm ",
+            "table ",
+            "figure ",
+        ]
+
+        if any(p in t.lower() for p in bad_patterns):
             return fallback_id
+
+        if len(t.split()) < 4:
+            return fallback_id
+
         if len(t) > 220:
             return fallback_id
+
         return t
+
+    def _infer_year_from_arxiv_id(self, paper_id: str | None) -> int | None:
+        if not paper_id:
+            return None
+        m = re.match(r"(\d{2})(\d{2})\.\d+", paper_id)
+        if not m:
+            return None
+        yy = int(m.group(1))
+        return 2000 + yy
+
+    def _year_looks_inconsistent(self, year: int | None, paper_id: str | None) -> bool:
+        inferred = self._infer_year_from_arxiv_id(paper_id)
+        if not inferred or not year:
+            return False
+        return abs(int(year) - inferred) > 1
 
     def _build_answer_summary(
         self,
@@ -425,41 +531,23 @@ class QueryPipeline:
     ) -> str:
         if plan["intent"] == "paper_retrieval":
             if top_papers:
-                return (
-                    f"I found {len(top_papers)} papers most relevant to your query"
-                    f"{' in ' + subdomain if subdomain != 'general' else ''}. "
-                    "They are ranked by evidence relevance and paper-level support."
-                )
-            return (
-                f"I could not find strong paper matches for this query"
-                f"{' in ' + subdomain if subdomain != 'general' else ''} "
-                "within the current indexed corpus."
-            )
+                return f"I found {len(top_papers)} papers most relevant to your query."
+            return "I could not find strong paper matches in the current indexed corpus."
 
         if plan["intent"] == "paper_understanding":
             return "I retrieved the most relevant paper-level evidence for your question."
 
         if plan["intent"] == "cross_paper_synthesis":
-            return "I synthesized repeated evidence patterns across the retrieved papers."
+            return "I synthesized recurring themes that appear across multiple papers."
 
         if plan["intent"] == "gap_discovery":
             if gaps:
-                return (
-                    f"I identified {len(gaps)} evidence-backed research gaps"
-                    f"{' in ' + subdomain if subdomain != 'general' else ''}, "
-                    "derived from recurring limitation and future-work evidence across papers."
-                )
-            return (
-                "I found relevant papers, but not enough recurring, refined evidence "
-                "to form strong cross-paper research gaps."
-            )
+                return f"I identified {len(gaps)} evidence-backed research gaps."
+            return "I found relevant papers, but not enough recurring refined evidence to form strong cross-paper gaps."
 
         if plan["intent"] == "relation_reasoning":
             if relation_paths:
-                return "I identified relation-based evidence paths showing support, contradiction, or extension across the retrieved papers."
+                return "I identified support, contradiction, or extension evidence paths across the retrieved papers."
             return "I retrieved relevant evidence, but could not form strong relation paths."
-
-        if plan["intent"] == "concept_explanation":
-            return "Here is a concise explanation of the concept based on retrieved knowledge."
 
         return "I retrieved the most relevant literature evidence for your query."

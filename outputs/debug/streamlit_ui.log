@@ -87,3 +87,126 @@
 2026-04-10 10:19:02,767 | INFO | streamlit_ui | Running query pipeline for: which papers support sample efficiency in reinforcement learning
 2026-04-10 10:19:02,769 | INFO | streamlit_ui | Intent: relation_reasoning
 2026-04-10 10:19:02,769 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 13:07:15,330 | INFO | streamlit_ui | Running query pipeline for: can you tell me multi turn ranking mechanism in group chat with llm
+2026-04-10 13:07:15,345 | INFO | streamlit_ui | Intent: cross_paper_synthesis
+2026-04-10 13:07:15,346 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 13:07:53,584 | INFO | streamlit_ui | Running query pipeline for: can you tell me multi turn ranking mechanism in group chat with llm
+2026-04-10 13:07:53,585 | INFO | streamlit_ui | Intent: cross_paper_synthesis
+2026-04-10 13:07:53,586 | INFO | streamlit_ui | Subdomain: general
+2026-04-10 13:08:28,750 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist around communication in multi agent reinforcement learning
+2026-04-10 13:08:28,752 | INFO | streamlit_ui | Intent: cross_paper_synthesis
+2026-04-10 13:08:28,753 | INFO | streamlit_ui | Subdomain: multi-agent reinforcement learning
+2026-04-10 18:39:23,139 | INFO | streamlit_ui | Running query pipeline for: what are the gaps in multi agent reinforcement learning
+2026-04-10 18:39:23,140 | INFO | streamlit_ui | Intent: gap_discovery
+2026-04-10 18:39:23,140 | INFO | streamlit_ui | Subdomain: multi-agent reinforcement learning
+2026-04-10 18:43:03,058 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-10 18:43:56,008 | INFO | streamlit_ui | Running query pipeline for: give gaps in multi agent reinforcement learning
+2026-04-10 18:45:52,370 | INFO | streamlit_ui | Running query pipeline for: give gaps in multi agent reinforcement learning
+2026-04-10 18:45:59,399 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision
+2026-04-10 18:46:01,870 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision
+2026-04-10 18:46:05,988 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision
+2026-04-10 18:47:03,873 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 18:47:04,941 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 18:47:08,041 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 18:47:46,404 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 19:15:11,053 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 19:15:12,662 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 19:15:13,910 | INFO | streamlit_ui | Running query pipeline for: give gaps in computer vision that uses reinforcement learning
+2026-04-10 21:54:47,757 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-10 21:57:09,926 | INFO | streamlit_ui | Running query pipeline for: explain multi agent reinforcement learning
+2026-04-10 21:59:29,718 | INFO | streamlit_ui | Running query pipeline for: explain multi agent reinforcement learning
+2026-04-10 22:04:08,949 | INFO | streamlit_ui | Running query pipeline for: define offline reinforcement learning
+2026-04-10 22:04:42,073 | INFO | streamlit_ui | Running query pipeline for: define offline reinforcement learning
+2026-04-10 22:06:38,705 | INFO | streamlit_ui | Running query pipeline for: what is policy gradient
+2026-04-10 22:07:29,956 | INFO | streamlit_ui | Running query pipeline for: what is policy gradient
+2026-04-10 22:11:08,771 | INFO | streamlit_ui | Running query pipeline for: what is exploration vs exploitation
+2026-04-10 22:12:08,350 | INFO | streamlit_ui | Running query pipeline for: what is exploration vs exploitation
+2026-04-10 22:12:21,270 | INFO | streamlit_ui | Running query pipeline for: how does q learning work
+2026-04-10 22:14:02,210 | INFO | streamlit_ui | Running query pipeline for: how does q learning work
+2026-04-10 22:14:27,842 | INFO | streamlit_ui | Running query pipeline for: what is entropy regularization in reinforcement learning
+2026-04-10 22:16:30,484 | INFO | streamlit_ui | Running query pipeline for: what is entropy regularization in reinforcement learning
+2026-04-10 22:16:38,918 | INFO | streamlit_ui | Running query pipeline for: what is reward shaping
+2026-04-10 22:16:56,500 | INFO | streamlit_ui | Running query pipeline for: what is reward shaping
+2026-04-10 22:31:59,554 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-10 22:36:17,114 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-10 22:37:00,665 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-10 22:39:27,376 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-10 22:39:49,451 | INFO | streamlit_ui | Running query pipeline for: best  papers in offline reinforcement learning
+2026-04-10 22:40:13,553 | INFO | streamlit_ui | Running query pipeline for: best  papers in offline reinforcement learning
+2026-04-10 23:15:44,886 | INFO | streamlit_ui | Running query pipeline for: give research gaps in multi agent reinforcement learning
+2026-04-10 23:17:12,034 | INFO | streamlit_ui | Running query pipeline for: give research gaps in multi agent reinforcement learning
+2026-04-11 19:59:30,861 | INFO | streamlit_ui | Running query pipeline for: give gaps in multi agent reinforcement learning
+2026-04-12 22:13:33,439 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-12 22:14:37,316 | INFO | streamlit_ui | Running query pipeline for: what is reinforcement learning
+2026-04-12 22:14:55,475 | INFO | streamlit_ui | Running query pipeline for: define offline reinforcement learning
+2026-04-12 22:15:17,826 | INFO | streamlit_ui | Running query pipeline for: define offline reinforcement learning
+2026-04-12 22:15:30,504 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-12 22:17:15,656 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-12 22:17:26,140 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-12 22:18:07,791 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-12 22:18:17,016 | INFO | streamlit_ui | Running query pipeline for: top papers in offline reinforcement learning
+2026-04-12 22:19:47,445 | INFO | streamlit_ui | Running query pipeline for: top papers in offline reinforcement learning
+2026-04-12 22:20:17,857 | INFO | streamlit_ui | Running query pipeline for: common methods in multi agent reinforcement learning
+2026-04-12 22:21:09,811 | INFO | streamlit_ui | Running query pipeline for: common methods in multi agent reinforcement learning
+2026-04-12 22:21:29,718 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-14 19:34:18,904 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-14 19:46:26,370 | INFO | streamlit_ui | Running query pipeline for: top papers i
+2026-04-14 19:46:29,335 | INFO | streamlit_ui | Running query pipeline for: top papers i
+2026-04-14 19:47:09,877 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-14 19:48:47,232 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-14 19:49:19,975 | INFO | streamlit_ui | Running query pipeline for: common methods in multi agent reinforcement learning
+2026-04-14 19:51:17,982 | INFO | streamlit_ui | Running query pipeline for: common methods in multi agent reinforcement learning
+2026-04-14 19:51:22,653 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-14 19:54:20,840 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-14 19:54:34,886 | INFO | streamlit_ui | Running query pipeline for: research gaps in multi agent reinforcement learning
+2026-04-15 05:35:27,574 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:35:53,788 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:36:04,700 | INFO | streamlit_ui | Running query pipeline for: research gaps in reinforcement learning
+2026-04-15 05:39:09,643 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:40:10,672 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:40:16,546 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 05:40:57,092 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 05:41:00,915 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 05:41:59,416 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 05:42:16,045 | INFO | streamlit_ui | Running query pipeline for: research gaps in multi agent reinforcement learning
+2026-04-15 05:47:45,972 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:48:20,463 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:48:27,948 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 05:48:33,535 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 05:49:32,032 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 05:57:44,238 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:58:22,487 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 05:58:37,414 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agenr reinforcement learning
+2026-04-15 05:58:53,516 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agenr reinforcement learning
+2026-04-15 05:58:56,776 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 05:59:43,764 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 05:59:49,760 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 06:00:47,202 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 06:00:55,862 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 06:01:25,408 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in offline repair in reinforcement learning
+2026-04-15 06:14:17,963 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 06:23:23,873 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 06:25:40,878 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in offline repair in reinforcement learning
+2026-04-15 06:56:37,667 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in offline repair in reinforcement learning
+2026-04-15 06:56:57,510 | INFO | streamlit_ui | Running query pipeline for: gaps in offline reinforcement learning
+2026-04-15 08:02:14,259 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 08:03:02,399 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-15 08:03:13,705 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 08:14:04,321 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-15 08:14:13,959 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 08:14:42,626 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 08:14:43,329 | INFO | streamlit_ui | Running query pipeline for: what contradictions exist in multi agent reinforcement learning
+2026-04-15 08:14:49,495 | INFO | streamlit_ui | Running query pipeline for: research gaps in multi agent reinforcement learning
+2026-04-15 12:51:26,691 | INFO | streamlit_ui | Running query pipeline for: top papers in offline reinforcement learning
+2026-04-15 12:54:57,002 | INFO | streamlit_ui | Running query pipeline for: research gaps in multi agent reinforcement learning
+2026-04-17 12:06:46,894 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-17 12:07:07,356 | INFO | streamlit_ui | Running query pipeline for: top papers in reinforcement learning
+2026-04-17 12:07:17,100 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-17 12:07:26,315 | INFO | streamlit_ui | Running query pipeline for: top papers in multi agent reinforcement learning
+2026-04-17 12:07:50,092 | INFO | streamlit_ui | Running query pipeline for: research gaps on multi agent reinforcement learning
+2026-04-17 12:36:52,536 | INFO | streamlit_ui | Running query pipeline for: research gaps on multi agent reinforcement learning
+2026-04-17 12:36:56,906 | INFO | streamlit_ui | Running query pipeline for: research gaps on multi agent reinforcement learning
+2026-04-17 12:51:53,119 | INFO | streamlit_ui | Running query pipeline for: what gaps are there in multi agent reinforcement learning
+2026-04-17 12:51:53,178 | INFO | streamlit_ui | Running query pipeline for: what gaps are there in multi agent reinforcement learning
+2026-04-17 12:53:24,236 | INFO | streamlit_ui | Running query pipeline for: stock price prediction using reinforcement learning
+2026-04-17 12:53:25,263 | INFO | streamlit_ui | Running query pipeline for: stock price prediction using reinforcement learning

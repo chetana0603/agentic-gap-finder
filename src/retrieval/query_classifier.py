@@ -14,30 +14,15 @@ class QueryClassifier:
     C -> cross_paper_synthesis
     D -> gap_discovery
     E -> relation_reasoning
-    F -> concept_explanation
+
+    Note:
+    Concept / semantic definition queries are intentionally omitted because
+    the indexed paper corpus is not a reliable knowledge base for that task.
     """
 
     def classify(self, query: str) -> Dict:
         q = (query or "").strip().lower()
 
-        # -----------------------------
-        # F. concept explanation
-        # -----------------------------
-        concept_patterns = [
-            r"^\s*what\s+is\s+",
-            r"^\s*who\s+is\s+",
-            r"^\s*define\s+",
-            r"^\s*explain\s+",
-            r"^\s*meaning\s+of\s+",
-            r"^\s*introduction\s+to\s+",
-            r"^\s*overview\s+of\s+",
-            r"^\s*how\s+does\s+.*work",
-            r"^\s*what\s+does\s+.*mean",
-        ]
-
-        # -----------------------------
-        # D. gap discovery
-        # -----------------------------
         gap_patterns = [
             r"\bresearch gap\b",
             r"\bresearch gaps\b",
@@ -54,28 +39,18 @@ class QueryClassifier:
             r"\bchallenges?\b",
         ]
 
-        # -----------------------------
-        # E. relation reasoning
-        # -----------------------------
         relation_patterns = [
             r"\bwhich papers support\b",
             r"\bwhich papers contradict\b",
             r"\bwhich papers extend\b",
-            r"\bsupport\b",
-            r"\bsupports\b",
-            r"\bcontradict\b",
-            r"\bcontradicts\b",
-            r"\bextend\b",
-            r"\bextends\b",
-            r"\bevidence chain\b",
+            r"\bcontradictions?\b",
             r"\bconflicting findings\b",
             r"\bdisagreement\b",
             r"\btradeoff\b",
+            r"\btrade-off\b",
+            r"\bevidence chain\b",
         ]
 
-        # -----------------------------
-        # A. paper retrieval
-        # -----------------------------
         paper_retrieval_patterns = [
             r"\btop\s+\d*\s*papers?\b",
             r"\bbest\s+\d*\s*papers?\b",
@@ -91,9 +66,6 @@ class QueryClassifier:
             r"\bsurvey papers?\b",
         ]
 
-        # -----------------------------
-        # C. cross-paper synthesis
-        # -----------------------------
         synthesis_patterns = [
             r"\bcommon\s+methods?\b",
             r"\bcommon\s+limitations?\b",
@@ -107,9 +79,6 @@ class QueryClassifier:
             r"\bwhat do papers say\b",
         ]
 
-        # -----------------------------
-        # B. paper understanding
-        # -----------------------------
         understanding_patterns = [
             r"\bsummarize\b",
             r"\bsummary\b",
@@ -125,25 +94,6 @@ class QueryClassifier:
             r"\bcontributions of\b",
         ]
 
-        # priority order matters
-        if any(re.search(p, q) for p in concept_patterns):
-            return self._plan(
-                intent="concept_explanation",
-                target_level="chunk",
-                needs_graph_reasoning=False,
-                needs_gap_detection=False,
-                needs_cross_paper_synthesis=False,
-                needs_concept_explanation=True,
-                needs_relation_formatting=False,
-                show_top_papers=False,
-                show_claims=False,
-                show_chunks=False,
-                show_gaps=False,
-                show_synthesis=False,
-                show_relation_paths=False,
-                show_concept_answer=True,
-            )
-
         if any(re.search(p, q) for p in gap_patterns):
             return self._plan(
                 intent="gap_discovery",
@@ -151,7 +101,6 @@ class QueryClassifier:
                 needs_graph_reasoning=True,
                 needs_gap_detection=True,
                 needs_cross_paper_synthesis=False,
-                needs_concept_explanation=False,
                 needs_relation_formatting=False,
                 show_top_papers=True,
                 show_claims=False,
@@ -159,7 +108,6 @@ class QueryClassifier:
                 show_gaps=True,
                 show_synthesis=False,
                 show_relation_paths=False,
-                show_concept_answer=False,
             )
 
         if any(re.search(p, q) for p in relation_patterns):
@@ -169,7 +117,6 @@ class QueryClassifier:
                 needs_graph_reasoning=True,
                 needs_gap_detection=False,
                 needs_cross_paper_synthesis=False,
-                needs_concept_explanation=False,
                 needs_relation_formatting=True,
                 show_top_papers=True,
                 show_claims=False,
@@ -177,7 +124,6 @@ class QueryClassifier:
                 show_gaps=False,
                 show_synthesis=False,
                 show_relation_paths=True,
-                show_concept_answer=False,
             )
 
         if any(re.search(p, q) for p in paper_retrieval_patterns):
@@ -187,7 +133,6 @@ class QueryClassifier:
                 needs_graph_reasoning=False,
                 needs_gap_detection=False,
                 needs_cross_paper_synthesis=False,
-                needs_concept_explanation=False,
                 needs_relation_formatting=False,
                 show_top_papers=True,
                 show_claims=False,
@@ -195,7 +140,6 @@ class QueryClassifier:
                 show_gaps=False,
                 show_synthesis=False,
                 show_relation_paths=False,
-                show_concept_answer=False,
             )
 
         if any(re.search(p, q) for p in synthesis_patterns):
@@ -205,7 +149,6 @@ class QueryClassifier:
                 needs_graph_reasoning=False,
                 needs_gap_detection=False,
                 needs_cross_paper_synthesis=True,
-                needs_concept_explanation=False,
                 needs_relation_formatting=False,
                 show_top_papers=True,
                 show_claims=False,
@@ -213,7 +156,6 @@ class QueryClassifier:
                 show_gaps=False,
                 show_synthesis=True,
                 show_relation_paths=False,
-                show_concept_answer=False,
             )
 
         if any(re.search(p, q) for p in understanding_patterns):
@@ -223,7 +165,6 @@ class QueryClassifier:
                 needs_graph_reasoning=False,
                 needs_gap_detection=False,
                 needs_cross_paper_synthesis=False,
-                needs_concept_explanation=False,
                 needs_relation_formatting=False,
                 show_top_papers=True,
                 show_claims=False,
@@ -231,25 +172,22 @@ class QueryClassifier:
                 show_gaps=False,
                 show_synthesis=False,
                 show_relation_paths=False,
-                show_concept_answer=False,
             )
 
-        # fallback: synthesis for research-like broad queries
+        # Default to retrieval rather than unsupported concept explanation.
         return self._plan(
-            intent="cross_paper_synthesis",
-            target_level="claim",
+            intent="paper_retrieval",
+            target_level="paper",
             needs_graph_reasoning=False,
             needs_gap_detection=False,
-            needs_cross_paper_synthesis=True,
-            needs_concept_explanation=False,
+            needs_cross_paper_synthesis=False,
             needs_relation_formatting=False,
             show_top_papers=True,
             show_claims=False,
             show_chunks=False,
             show_gaps=False,
-            show_synthesis=True,
+            show_synthesis=False,
             show_relation_paths=False,
-            show_concept_answer=False,
         )
 
     def _plan(self, **kwargs) -> Dict:

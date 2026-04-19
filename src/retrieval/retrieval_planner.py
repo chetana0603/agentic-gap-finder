@@ -52,15 +52,6 @@ class RetrievalPlanner:
                 "top_k_chunks": 16,
             }
 
-        if intent == "concept_explanation":
-            return {
-                "use_claims": False,
-                "use_chunks": True,
-                "use_graph": False,
-                "top_k_claims": 0,
-                "top_k_chunks": 12,
-            }
-
         return {
             "use_claims": True,
             "use_chunks": True,

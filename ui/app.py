@@ -310,6 +310,7 @@ def trigger_search(query_text: str) -> None:
 
 if "query" not in st.session_state:
     st.session_state["query"] = ""
+
 if "last_result" not in st.session_state:
     st.session_state["last_result"] = None
 
@@ -321,12 +322,12 @@ st.markdown(
 )
 
 example_queries = [
-    "what is reinforcement learning",
-    "give top research papers in computer vision that uses reinforcement learning",
-    "what research gaps exist in reinforcement learning for computer vision",
-    "give research gaps in multi agent reinforcement learning",
-    "which papers support sample efficiency claims in reinforcement learning",
-    "what contradictions exist around communication in multi agent reinforcement learning",
+    "top papers in reinforcement learning",
+    "top papers in multi agent reinforcement learning",
+    "top papers in offline reinforcement learning",
+    "common methods in multi agent reinforcement learning",
+    "research gaps in multi agent reinforcement learning",
+    "what contradictions exist in multi agent reinforcement learning",
 ]
 
 st.markdown('<div class="search-card">', unsafe_allow_html=True)
@@ -335,7 +336,7 @@ with st.form("search_form", clear_on_submit=False):
     query = st.text_input(
         "Search",
         value=st.session_state["query"],
-        placeholder="Ask about papers, concepts, gaps, contradictions, or summaries...",
+        placeholder="Ask about papers, gaps, contradictions, summaries, or cross-paper themes...",
         label_visibility="collapsed",
     )
     submitted = st.form_submit_button("Search", use_container_width=True)
@@ -371,12 +372,12 @@ result = st.session_state["last_result"]
 
 if result:
     top_papers = result.get("top_papers", [])
+    top_claims = result.get("top_claims", [])
     top_chunks = result.get("top_chunks", [])
     gaps = result.get("gaps", [])
     hypotheses = result.get("hypotheses", [])
     synthesis = result.get("synthesis", [])
     relation_paths = result.get("relation_paths", [])
-    concept_answer = result.get("concept_answer", "")
     summary = result.get("answer_summary", "")
     plan = result.get("plan", {})
 
@@ -403,12 +404,6 @@ if result:
         st.write(summary)
         st.markdown('</div>', unsafe_allow_html=True)
 
-    if plan.get("show_concept_answer") and concept_answer:
-        st.markdown('<div class="section-card">', unsafe_allow_html=True)
-        st.subheader("Concept Explanation")
-        st.write(concept_answer)
-        st.markdown('</div>', unsafe_allow_html=True)
-
     if plan.get("show_top_papers") and top_papers:
         st.markdown('<div class="section-card">', unsafe_allow_html=True)
         st.subheader("Top Papers")
@@ -418,6 +413,7 @@ if result:
                 st.markdown(f"**Paper ID:** {paper.get('paper_id')}")
                 st.markdown(f"**Year:** {paper.get('year')}")
                 st.markdown(f"**Score:** {round(paper.get('score', 0.0), 3)}")
+                st.markdown(f"**Paper Confidence:** {paper.get('paper_confidence')}")
                 st.markdown(f"**Domain:** {paper.get('domain')}")
                 st.markdown(f"**Subdomain:** {paper.get('subdomain')}")
                 if paper.get("paper_url"):
@@ -428,6 +424,24 @@ if result:
                     st.markdown(f"**Abstract:** {paper.get('abstract')}")
         st.markdown('</div>', unsafe_allow_html=True)
 
+    elif plan.get("show_top_papers") and not top_papers:
+        st.info("No strongly matching papers were found in the current indexed corpus for this query.")
+
+    if plan.get("show_claims") and top_claims:
+        st.markdown('<div class="section-card">', unsafe_allow_html=True)
+        st.subheader("Top Supporting Claims")
+        claim_rows = []
+        for c in top_claims:
+            claim_rows.append({
+                "paper_id": c.get("paper_id"),
+                "claim_type": c.get("claim_type"),
+                "confidence": c.get("confidence"),
+                "retrieval_score": c.get("retrieval_score"),
+                "claim_text": c.get("claim_text"),
+            })
+        st.dataframe(pd.DataFrame(claim_rows), use_container_width=True, hide_index=True)
+        st.markdown('</div>', unsafe_allow_html=True)
+
     if plan.get("show_chunks") and top_chunks:
         st.markdown('<div class="section-card">', unsafe_allow_html=True)
         st.subheader("Top Chunks")
@@ -435,6 +449,8 @@ if result:
             with st.expander(f"{i}. {chunk.get('paper_id')} | chunk {chunk.get('chunk_index')}"):
                 st.markdown(f"**Paper ID:** {chunk.get('paper_id')}")
                 st.markdown(f"**Chunk Index:** {chunk.get('chunk_index')}")
+                if chunk.get("retrieval_score") is not None:
+                    st.markdown(f"**Score:** {round(chunk.get('retrieval_score', 0.0), 3)}")
                 st.write(chunk.get("text"))
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -449,10 +465,16 @@ if result:
         st.markdown('<div class="section-card">', unsafe_allow_html=True)
         st.subheader("Relation Reasoning")
         for i, rel in enumerate(relation_paths, start=1):
-            with st.expander(f"{i}. {rel.get('relation_type').title()}"):
+            heading = rel.get("relation_type", "relation").replace("_", " ").title()
+            theme = rel.get("theme")
+            if theme:
+                heading = f"{heading} — {theme.title()}"
+            with st.expander(f"{i}. {heading}"):
                 st.markdown(f"**Summary:** {rel.get('summary')}")
                 st.markdown(f"**Supported by papers:** {rel.get('paper_count')}")
-                st.markdown(f"**Paper IDs:** {', '.join(rel.get('papers', []))}")
+                papers = rel.get("papers", [])
+                if papers:
+                    st.markdown(f"**Paper IDs:** {', '.join(papers)}")
                 st.markdown("**Evidence:**")
                 for ev in rel.get("evidence", [])[:5]:
                     st.markdown(
@@ -476,6 +498,7 @@ if result:
                 st.markdown(f"**Why this gap exists:** {gap.get('explanation')}")
                 st.markdown(f"**Supported by papers:** {gap.get('supporting_paper_count')}")
                 st.markdown(f"**Confidence:** {gap.get('confidence')}")
+
                 st.markdown("**Scores**")
                 render_score_cards(gap.get("scores", {}))
 
