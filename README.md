@@ -8,6 +8,5 @@ A modular agentic pipeline for:
 - research gap detection
 
 ## Run
-
 ```bash
-python -m src.main
+streamlit run ui/app.py
